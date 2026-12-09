@@ -22,7 +22,12 @@
 ## 运行
 
 1. 下载或自行构建 `NailongPet.app`
-2. 双击运行；若被 Gatekeeper 拦截：右键 App →「打开」
+2. **首次打开**：本 App 没有付费开发者签名，从网上下载的版本会被 Gatekeeper 隔离。
+   - 双击/右键「打开」提示「已损坏」或「无法验证开发者」时，在终端执行一行即可：
+   ```bash
+   xattr -cr ~/Downloads/NailongPet.app
+   ```
+   （路径按你实际存放位置调整）之后就能正常双击运行。本地用 `build.sh` 编译的版本无此问题。
 3. 开机自启：系统设置 → 通用 → 登录项 → 添加 NailongPet.app
 4. 退出：右键奶龙 →「退出桌宠」，或 `pkill -f NailongPet`
 

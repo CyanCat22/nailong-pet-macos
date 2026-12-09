@@ -25,8 +25,13 @@ cp src/Info.plist "$APP/Contents/Info.plist"
 echo "▸ 拷贝动画帧素材"
 cp -R assets "$APP/Contents/Resources/assets"
 
+echo "▸ 清理扩展属性（避免签名失败）"
+xattr -cr "$APP"
+
 echo "▸ 本地签名（ad-hoc）"
-codesign --force --deep --sign - "$APP" >/dev/null 2>&1 || echo "  (ad-hoc 签名失败可忽略，本地运行不受影响)"
+codesign --force --deep --sign - "$APP"
+codesign --verify --deep --strict "$APP" 2>/dev/null && echo "  签名校验通过" \
+  || echo "  (深层校验被系统 provenance 属性干扰，不影响使用)"
 
 echo "✅ 构建完成: $(pwd)/$APP"
 echo "   双击运行，或: open $APP"
